@@ -19,9 +19,6 @@
     "cleanup",
     "mcp"
   ],
-  "network": {
-    "hosts": []
-  },
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://diskwhisk.com/mcp/",
   "supportUrl": "https://diskwhisk.com/support/",

@@ -10,7 +10,7 @@ Four places carry a release: npm (`@diskwhisk/mcp`), a GitHub release (the Claud
 
 ## Each release
 
-1. Bump the version to the same number in `package.json`, `mcpb/manifest.json` and `plugins/disk-whisk/.claude-plugin/plugin.json`. In `server.json`, bump the top `version` and both package `version` fields. If the launcher changed, copy it into the plugin, which runs its own copy rather than `npx` (the Claude directory wants plugin code in the plugin folder): `cp bin/diskwhisk-mcp.js plugins/disk-whisk/server/diskwhisk-mcp.mjs`. `npm test` fails until the copies match.
+1. Bump the version to the same number in `package.json`, `mcpb/manifest.json`, `plugins/disk-whisk/.claude-plugin/plugin.json` and `plugins/disk-whisk/package.json`. In `server.json`, bump the top `version` and both package `version` fields. If the launcher changed, copy it into the plugin, which runs its own copy rather than `npx` (the Claude directory wants plugin code in the plugin folder): `cp bin/diskwhisk-mcp.js plugins/disk-whisk/server/diskwhisk-mcp.mjs`. `npm test` fails until the copies match.
 2. Test and publish to npm:
 
    ```sh

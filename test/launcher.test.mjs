@@ -71,3 +71,8 @@ test('the Claude Code plugin ships the same launcher', () => {
   assert.equal(readFileSync(pluginCopy, 'utf8'), readFileSync(launcher, 'utf8'),
     'Run: cp bin/diskwhisk-mcp.js plugins/disk-whisk/server/diskwhisk-mcp.mjs');
 });
+
+test('the plugin\'s package.json carries the plugin\'s version', () => {
+  const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')).version;
+  assert.equal(read('../plugins/disk-whisk/package.json'), read('../plugins/disk-whisk/.claude-plugin/plugin.json'));
+});
