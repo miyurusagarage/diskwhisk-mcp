@@ -9,7 +9,7 @@ Disk Whisk keeps a map of the disk, a cleanup scan and storage history, so its `
 
 ## Steps
 
-1. Call `disk_status`. If it says Disk Whisk isn't installed, tell the person, pass on the download link it gives (https://diskwhisk.com/download/, free to scan) and stop. Offer read-only `du` checks only if they'd rather not install it.
+1. Call `disk_status`. If it says Disk Whisk isn't installed, tell the person and share the download link it gives (https://diskwhisk.com/download/, free to scan) and stop. Offer read-only `du` checks only if they'd rather not install it.
 2. Find what's big: `largest_items` for a folder, `storage_changes` for what grew and when, `measure_paths` to size specific paths. Prefer these to `du` and `find`.
 3. Get candidates: `cleanup_suggestions`. Each has an id and a safety label. Lead with items labelled Safe. Explain Review items before suggesting them.
 4. Propose: `propose_cleanup` with suggestion ids or paths and a short, specific reason (for example "Build output untouched for a month"). Tell the person a review is waiting in Disk Whisk.
@@ -18,6 +18,6 @@ Disk Whisk keeps a map of the disk, a cleanup scan and storage history, so its `
 ## Rules
 
 - Never delete, move or `rm` files yourself, including after a declined or pending proposal. Every cleanup goes through `propose_cleanup`.
-- Approved items go to the Trash with a receipt. `disk_status` says how much the Trash still holds. Only the person can empty it; pass `free_space_now: true` to ask them.
+- Approved items go to the Trash with a receipt. `disk_status` says how much the Trash still holds. Only the person can empty it; set `free_space_now: true` to ask them.
 - To undo a cleanup, use `cleanup_receipts` and then `restore_cleanup`.
 - Leave System Data, snapshots and anything macOS manages to macOS unless Disk Whisk labels it Safe.
