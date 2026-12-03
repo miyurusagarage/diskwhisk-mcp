@@ -13,7 +13,20 @@ import {createInterface} from 'node:readline';
 
 const bundleId = 'lk.intellogic.diskwhisk';
 const download = 'https://diskwhisk.com/download/';
-const {version} = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const version = readVersion();
+
+/// npm and the Claude Desktop extension ship package.json beside bin/; the Claude Code plugin
+/// ships its own .claude-plugin/plugin.json there instead.
+function readVersion() {
+  for (const manifest of ['../package.json', '../.claude-plugin/plugin.json']) {
+    try {
+      return JSON.parse(readFileSync(new URL(manifest, import.meta.url), 'utf8')).version;
+    } catch {
+      // Not this layout; try the next.
+    }
+  }
+  return '0.0.0';
+}
 
 /// The app's executable, or undefined. DISKWHISK_APP points at a specific app bundle; otherwise
 /// the usual install folders come first, then Spotlight, skipping copies on disk images and in the Trash.

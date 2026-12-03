@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {chmodSync, existsSync, mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
+import {chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
@@ -64,4 +64,10 @@ test('with a real Disk Whisk, its server answers through the launcher', {skip: !
   assert.equal(replies[0].result.serverInfo.name.toLowerCase().replace(/\s/g, '-'), 'disk-whisk');
   const tools = replies[1].result.tools.map(tool => tool.name);
   for (const name of ['disk_status', 'largest_items', 'cleanup_suggestions', 'propose_cleanup']) assert.ok(tools.includes(name), `${name} is listed`);
+});
+
+test('the Claude Code plugin ships the same launcher', () => {
+  const pluginCopy = new URL('../plugins/disk-whisk/server/diskwhisk-mcp.mjs', import.meta.url);
+  assert.equal(readFileSync(pluginCopy, 'utf8'), readFileSync(launcher, 'utf8'),
+    'Run: cp bin/diskwhisk-mcp.js plugins/disk-whisk/server/diskwhisk-mcp.mjs');
 });

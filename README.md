@@ -68,7 +68,7 @@ The Disk Whisk app is closed source. This repository holds only the open pieces 
 | Path | What it is |
 |---|---|
 | `bin/diskwhisk-mcp.js` | The launcher behind `npx @diskwhisk/mcp`. It finds Disk Whisk and starts the MCP server built into the app (`DiskWhisk.app/Contents/MacOS/… mcp`). Without the app, it tells your agent where to get it. Set `DISKWHISK_APP` to use an app at another path. |
-| `plugins/disk-whisk/` | The Claude Code plugin: that server and the `free-up-mac-space` skill |
+| `plugins/disk-whisk/` | The Claude Code plugin: the `free-up-mac-space` skill and a copy of the launcher, run with `node` so the plugin needs no download |
 | `mcpb/` | The Claude Desktop extension, built by `scripts/build-mcpb.sh` |
 | `server.json` | The [MCP Registry](https://registry.modelcontextprotocol.io) entry, `com.diskwhisk/disk-whisk` |
 

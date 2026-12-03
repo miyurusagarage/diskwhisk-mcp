@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "disk-whisk": {
-      "command": "npx",
-      "args": ["-y", "@diskwhisk/mcp"]
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/diskwhisk-mcp.mjs"]
     }
   }
 }

@@ -1,5 +1,6 @@
 {
   "name": "disk-whisk",
+  "displayName": "Disk Whisk",
   "version": "1.0.0",
   "description": "See what's filling your Mac and clean up safely. Claude proposes, you approve in Disk Whisk; nothing moves until you do.",
   "author": {
@@ -19,8 +20,11 @@
     "mcp"
   ],
   "network": {
-    "hosts": [
-      "registry.npmjs.org"
-    ]
-  }
+    "hosts": []
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://diskwhisk.com/mcp/",
+  "supportUrl": "https://diskwhisk.com/support/",
+  "privacyPolicyUrl": "https://diskwhisk.com/privacy/",
+  "termsOfServiceUrl": "https://diskwhisk.com/terms/"
 }
