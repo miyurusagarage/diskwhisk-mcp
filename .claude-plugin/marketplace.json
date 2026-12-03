@@ -1,0 +1,19 @@
+{
+  "name": "diskwhisk",
+  "owner": {
+    "name": "Disk Whisk",
+    "email": "hello@diskwhisk.com"
+  },
+  "metadata": {
+    "description": "Disk Whisk for Claude Code: see what's filling your Mac and clean up safely."
+  },
+  "plugins": [
+    {
+      "name": "disk-whisk",
+      "source": "./plugins/disk-whisk",
+      "description": "See what's filling your Mac and clean up safely. Claude proposes, you approve in Disk Whisk.",
+      "category": "productivity",
+      "homepage": "https://diskwhisk.com/mcp/"
+    }
+  ]
+}

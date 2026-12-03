@@ -1,0 +1,49 @@
+{
+  "name": "@diskwhisk/mcp",
+  "version": "1.0.0",
+  "description": "Disk Whisk's MCP server for AI agents: map what fills a Mac and clean up safely. Your agent proposes, you approve.",
+  "mcpName": "com.diskwhisk/disk-whisk",
+  "type": "module",
+  "bin": {
+    "diskwhisk-mcp": "bin/diskwhisk-mcp.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "mac",
+    "macos",
+    "disk-space",
+    "storage",
+    "cleanup",
+    "disk-cleaner",
+    "claude",
+    "claude-code",
+    "codex",
+    "cursor",
+    "ai-agent"
+  ],
+  "homepage": "https://diskwhisk.com/mcp/",
+  "bugs": {
+    "url": "https://github.com/miyurusagarage/diskwhisk-mcp/issues",
+    "email": "hello@diskwhisk.com"
+  },
+  "author": "Intellogic (https://diskwhisk.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miyurusagarage/diskwhisk-mcp.git"
+  }
+}

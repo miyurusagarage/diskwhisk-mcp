@@ -1,0 +1,26 @@
+{
+  "name": "disk-whisk",
+  "version": "1.0.0",
+  "description": "See what's filling your Mac and clean up safely. Claude proposes, you approve in Disk Whisk; nothing moves until you do.",
+  "author": {
+    "name": "Disk Whisk",
+    "email": "hello@diskwhisk.com",
+    "url": "https://diskwhisk.com"
+  },
+  "homepage": "https://diskwhisk.com/mcp/",
+  "repository": "https://github.com/miyurusagarage/diskwhisk-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mac",
+    "macos",
+    "disk-space",
+    "storage",
+    "cleanup",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}

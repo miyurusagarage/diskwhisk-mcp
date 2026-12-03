@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "disk-whisk": {
+      "command": "npx",
+      "args": ["-y", "@diskwhisk/mcp"]
+    }
+  }
+}

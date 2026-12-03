@@ -1,0 +1,89 @@
+{
+  "manifest_version": "0.3",
+  "name": "disk-whisk",
+  "display_name": "Disk Whisk",
+  "version": "1.0.0",
+  "description": "See what's filling your Mac and clean up safely. Claude proposes, you approve in Disk Whisk.",
+  "long_description": "Disk Whisk maps every gigabyte on your Mac, from photo libraries and AI models to containers and build folders. With this extension Claude reads that map and proposes cleanups; each one opens a review in the Disk Whisk app, and nothing moves until you approve it. Approved items go to the Trash with a receipt, so any cleanup can be undone.\n\nNeeds the Disk Whisk app (free to scan, macOS 14 or later): https://diskwhisk.com/download/",
+  "author": {
+    "name": "Disk Whisk",
+    "email": "hello@diskwhisk.com",
+    "url": "https://diskwhisk.com"
+  },
+  "homepage": "https://diskwhisk.com/mcp/",
+  "documentation": "https://diskwhisk.com/mcp/",
+  "support": "https://diskwhisk.com/support/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/miyurusagarage/diskwhisk-mcp"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "disk_status",
+      "description": "Free space on each disk, and what Disk Whisk's cleanups still hold in the Trash"
+    },
+    {
+      "name": "largest_items",
+      "description": "What takes space inside a folder, largest first, from Disk Whisk's saved storage map"
+    },
+    {
+      "name": "storage_changes",
+      "description": "What grew or shrank since a point in time, down to the folder"
+    },
+    {
+      "name": "measure_paths",
+      "description": "Size on disk of up to 200 paths or a glob, hard links counted once"
+    },
+    {
+      "name": "cleanup_suggestions",
+      "description": "Caches, logs, old installers, build output and more that can go to the Trash, each labelled Safe or Review"
+    },
+    {
+      "name": "propose_cleanup",
+      "description": "Opens a cleanup review in Disk Whisk; the person approves or declines"
+    },
+    {
+      "name": "cleanup_status",
+      "description": "Where a proposed cleanup stands"
+    },
+    {
+      "name": "cleanup_receipts",
+      "description": "Recent cleanups and what can still be restored"
+    },
+    {
+      "name": "restore_cleanup",
+      "description": "Puts a cleanup back from the Trash"
+    }
+  ],
+  "keywords": [
+    "mac",
+    "macos",
+    "disk space",
+    "storage",
+    "cleanup",
+    "disk cleaner"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://diskwhisk.com/privacy/"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

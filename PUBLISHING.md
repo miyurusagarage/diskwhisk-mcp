@@ -1,0 +1,43 @@
+# Releasing
+
+Four places carry a release: npm (`@diskwhisk/mcp`), a GitHub release (the Claude Desktop extension), the MCP Registry (`com.diskwhisk/disk-whisk`) and the Claude Code plugin (this repository's `main`).
+
+## Once per machine
+
+- `brew install mcp-publisher openssl@3`. macOS's own `openssl` can't read Ed25519 keys.
+- `npm login`. Publishing needs the npm account's security key.
+- The registry key at `~/.config/diskwhisk/mcp-registry-key.pem`. Its public half is served at `https://diskwhisk.com/.well-known/mcp-registry-auth` from the website repo. A new machine needs a copy of the same key.
+
+## Each release
+
+1. Bump the version to the same number in `package.json`, `mcpb/manifest.json` and `plugins/disk-whisk/.claude-plugin/plugin.json`. In `server.json`, bump the top `version` and both package `version` fields.
+2. Test and publish to npm:
+
+   ```sh
+   DISKWHISK_TEST_APP=/Applications/DiskWhisk.app npm test
+   npm publish --access public
+   ```
+
+3. Build the extension and attach it to a GitHub release:
+
+   ```sh
+   ./scripts/build-mcpb.sh
+   gh release create vX.Y.Z dist/disk-whisk.mcpb --title "vX.Y.Z" --notes "…"
+   ```
+
+   Copy the printed `sha256` into `server.json` (`fileSha256`) and set the release URL as the mcpb `identifier`. Upload exactly the file the script printed the hash for: every build has a different hash.
+4. Publish the registry entry (the login lasts minutes, so log in right before):
+
+   ```sh
+   MCP_PRIVATE_KEY="$(/opt/homebrew/opt/openssl@3/bin/openssl pkey -in ~/.config/diskwhisk/mcp-registry-key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" mcp-publisher login http --domain diskwhisk.com
+   mcp-publisher publish
+   ```
+
+5. Commit and push. Claude Code users get the plugin update from `main`.
+
+Check it:
+
+```sh
+claude plugin validate --strict ./plugins/disk-whisk
+curl -sS "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.diskwhisk/disk-whisk"
+```

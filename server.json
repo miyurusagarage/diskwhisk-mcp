@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.diskwhisk/disk-whisk",
+  "title": "Disk Whisk",
+  "description": "Map what fills a Mac and clean up safely: your agent proposes, you approve in Disk Whisk.",
+  "version": "1.0.1",
+  "websiteUrl": "https://diskwhisk.com/mcp/",
+  "repository": {
+    "url": "https://github.com/miyurusagarage/diskwhisk-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://diskwhisk.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@diskwhisk/mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/miyurusagarage/diskwhisk-mcp/releases/download/v1.0.0/disk-whisk.mcpb",
+      "version": "1.0.0",
+      "fileSha256": "3035d080191ab012bd40e9166c168b54dc7603fd66dbc551700274d831589088",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
