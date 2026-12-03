@@ -1,7 +1,7 @@
 {
   "name": "disk-whisk",
   "displayName": "Disk Whisk",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Disk Whisk, the agent-ready Mac storage analyzer and cleaner by Intellogic, in Claude Code. Claude proposes cleanups; you approve.",
   "author": {
     "name": "Disk Whisk",

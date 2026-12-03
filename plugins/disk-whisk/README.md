@@ -40,7 +40,7 @@ Needs the Disk Whisk app on macOS 14 or later: [download it](https://diskwhisk.c
 ## What it runs, and what it sends
 
 - `node server/diskwhisk-mcp.mjs`, a short readable launcher in this folder. It looks for Disk Whisk in `/Applications`, `~/Applications`, then Spotlight (`mdfind` by bundle id `lk.intellogic.diskwhisk`), reads the app's executable name with `plutil`, and starts the MCP server built into the app (`DiskWhisk.app/Contents/MacOS/… mcp`) on the same stdin and stdout.
-- If the app isn't there, the launcher answers on its own with one tool that gives the download link.
+- If the app isn't there, the launcher answers on its own: it lists the same nine tools, and any call returns the download link.
 - The plugin makes no network requests and sends nothing anywhere. Tool answers come from data Disk Whisk keeps on your Mac, and your file list never leaves it. Set `DISKWHISK_APP` to use an app at another path.
 
 ## Links

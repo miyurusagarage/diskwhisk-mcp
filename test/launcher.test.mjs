@@ -26,7 +26,7 @@ function exchange(app, messages) {
 const initialize = {jsonrpc: '2.0', id: 1, method: 'initialize', params: {protocolVersion: '2025-06-18', capabilities: {}, clientInfo: {name: 'test', version: '1'}}};
 const initialized = {jsonrpc: '2.0', method: 'notifications/initialized'};
 
-test('without the app, it serves one tool that points to the download', async () => {
+test('without the app, it lists the app\'s tools and every call points to the download', async () => {
   const replies = await exchange('/nonexistent/DiskWhisk.app', [
     initialize, initialized,
     {jsonrpc: '2.0', id: 2, method: 'tools/list'},
@@ -36,7 +36,9 @@ test('without the app, it serves one tool that points to the download', async ()
   assert.equal(replies.length, 4, 'the notification gets no reply');
   assert.equal(replies[0].result.protocolVersion, '2025-06-18');
   assert.equal(replies[0].result.serverInfo.name, 'disk-whisk');
-  assert.deepEqual(replies[1].result.tools.map(tool => tool.name), ['disk_status']);
+  const names = replies[1].result.tools.map(tool => tool.name);
+  assert.ok(names.length >= 9 && names.includes('disk_status') && names.includes('propose_cleanup'), `listed ${names.join(', ')}`);
+  for (const tool of replies[1].result.tools) assert.ok(tool.description && tool.inputSchema, `${tool.name} is complete`);
   assert.match(replies[2].result.content[0].text, /https:\/\/diskwhisk\.com\/download\//);
   assert.equal(replies[2].result.isError, true);
   assert.equal(replies[3].error.code, -32601);
