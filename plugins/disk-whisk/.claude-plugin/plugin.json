@@ -2,7 +2,7 @@
   "name": "disk-whisk",
   "displayName": "Disk Whisk",
   "version": "1.0.0",
-  "description": "See what's filling your Mac and clean up safely. Claude proposes, you approve in Disk Whisk; nothing moves until you do.",
+  "description": "Disk Whisk, the Mac storage analyzer and cleaner by Intellogic, in Claude Code. Claude proposes cleanups; nothing moves until you approve.",
   "author": {
     "name": "Disk Whisk",
     "email": "hello@diskwhisk.com",

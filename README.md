@@ -1,6 +1,6 @@
 # Disk Whisk for AI agents
 
-Let your AI agent see what's filling your Mac and clean up safely. **Your agent proposes. You approve in [Disk Whisk](https://diskwhisk.com). Nothing moves until you do.**
+[Disk Whisk](https://diskwhisk.com) is a Mac storage analyzer and cleaner by Intellogic. It explains what's filling your disk and cleans up only what you approve, including cleanups your AI agent proposes. This repository connects your agent to it. **Your agent proposes. You approve in Disk Whisk. Nothing moves until you do.**
 
 Works with Claude Code, Claude, Codex, Cursor, VS Code and any MCP client. Needs the Disk Whisk app: [download it](https://diskwhisk.com/download/) (free to scan, macOS 14 or later) and open it once.
 
