@@ -1,7 +1,7 @@
 {
   "name": "@diskwhisk/mcp",
   "version": "1.0.0",
-  "description": "MCP server for Disk Whisk, the Mac storage analyzer and cleaner by Intellogic. Your agent proposes cleanups; you approve.",
+  "description": "MCP server for Disk Whisk, the agent-ready Mac storage analyzer and cleaner by Intellogic. Your agent proposes; you approve.",
   "mcpName": "com.diskwhisk/disk-whisk",
   "type": "module",
   "bin": {

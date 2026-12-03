@@ -2,7 +2,7 @@
 
 # Disk Whisk for Claude
 
-[Disk Whisk](https://diskwhisk.com) is a Mac storage analyzer and cleaner by Intellogic. It explains what's filling your disk and cleans up only what you approve, including cleanups your AI agent proposes. This plugin brings it to Claude Code. **Claude proposes. You approve in Disk Whisk. Nothing moves until you do.**
+[Disk Whisk](https://diskwhisk.com) is an agent-ready Mac storage analyzer and cleaner by Intellogic. It explains what's filling your disk and allows agents to propose cleanup plans with deep insights. This plugin brings it to Claude Code. **Claude proposes. You approve in Disk Whisk. Nothing moves until you do.**
 
 Needs the Disk Whisk app on macOS 14 or later: [download it](https://diskwhisk.com/download/) (free to scan) and open it once. Without the app, the plugin tells Claude where to get it.
 

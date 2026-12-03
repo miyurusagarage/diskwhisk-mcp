@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.diskwhisk/disk-whisk",
   "title": "Disk Whisk",
-  "description": "Mac storage analyzer and cleaner by Intellogic. Your agent proposes; you approve in Disk Whisk.",
+  "description": "Agent-ready Mac storage analyzer and cleaner by Intellogic. Your agent proposes; you approve.",
   "version": "1.0.1",
   "websiteUrl": "https://diskwhisk.com/mcp/",
   "repository": {

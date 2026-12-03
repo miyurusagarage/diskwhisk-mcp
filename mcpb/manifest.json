@@ -3,8 +3,8 @@
   "name": "disk-whisk",
   "display_name": "Disk Whisk",
   "version": "1.0.0",
-  "description": "Disk Whisk, the Mac storage analyzer and cleaner by Intellogic, in Claude. Claude proposes cleanups; you approve.",
-  "long_description": "Disk Whisk is a Mac storage analyzer and cleaner by Intellogic. It explains what's filling your disk and cleans up only what you approve, including cleanups your AI agent proposes. It maps every gigabyte, from photo libraries and AI models to containers and build folders. With this extension Claude reads that map and proposes cleanups; each one opens a review in the Disk Whisk app, and nothing moves until you approve it. Approved items go to the Trash with a receipt, so any cleanup can be undone.\n\nNeeds the Disk Whisk app (free to scan, macOS 14 or later): https://diskwhisk.com/download/",
+  "description": "Disk Whisk, the agent-ready Mac storage analyzer and cleaner by Intellogic, in Claude. Claude proposes; you approve.",
+  "long_description": "Disk Whisk is an agent-ready Mac storage analyzer and cleaner by Intellogic. It explains what's filling your disk and allows agents to propose cleanup plans with deep insights. It maps every gigabyte, from photo libraries and AI models to containers and build folders. With this extension Claude reads that map and proposes cleanups; each one opens a review in the Disk Whisk app, and nothing moves until you approve it. Approved items go to the Trash with a receipt, so any cleanup can be undone.\n\nNeeds the Disk Whisk app (free to scan, macOS 14 or later): https://diskwhisk.com/download/",
   "author": {
     "name": "Disk Whisk",
     "email": "hello@diskwhisk.com",
